@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Ain ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff1f3;
+    color: #805768;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(#efb6c8 1px, transparent 1px);
+    background-size: 25px 25px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+}
+
+section {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+/* Opening */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #ffe0e8, #fff4e8);
+}
+
+.small-text {
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #b77b91;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #d66f91;
+    font-size: clamp(38px, 9vw, 65px);
+    margin: 15px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+    max-width: 300px;
+    margin-bottom: 25px;
+}
+
+.hero-heart {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+button {
+    background: #e58ba8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #cc6e90;
+}
+
+/* Titles */
+
+.section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 34px;
+    color: #d66f91;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Scrapbook gallery */
+
+.gallery {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.photo {
+    background: white;
+    padding: 12px 12px 20px;
+    border-radius: 5px;
+    box-shadow: 3px 5px 15px #bd8c9b30;
+    transform: rotate(-2deg);
+    transition: .3s;
+    position: relative;
+}
+
+.photo:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.photo:nth-child(3) {
+    transform: rotate(2deg);
+}
+
+.photo:nth-child(4) {
+    transform: rotate(-3deg);
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 2;
+}
+
+.photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.photo p {
+    font-family: 'Pacifico', cursive;
+    margin-top: 12px;
+    color: #cb7894;
+    font-size: 14px;
+}
+
+.tape {
+    width: 65px;
+    height: 18px;
+    background: #f8c8d6b8;
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+}
+
+/* Music */
+
+.music-box {
+    background: #ffe0e9;
+    max-width: 380px;
+    padding: 30px 20px;
+    margin: auto;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px #d58ca533;
+}
+
+.music-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.music-box p {
+    margin: 10px 0 20px;
+    font-weight: 600;
+}
+
+#musicStatus {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Birthday letter */
+
+.letter {
+    max-width: 600px;
+    background: #fffdf8;
+    margin: auto;
+    padding: 35px 25px;
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 4px 5px 20px #c49aa522;
+    border: 1px dashed #e8a9bd;
+    line-height: 2;
+}
+
+.letter h3 {
+    font-family: 'Pacifico', cursive;
+    color: #d66f91;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    font-size: 14px;
+}
+
+/* Final */
+
+.final {
+    background: #ffe1e9;
+    padding: 55px 20px;
+}
+
+.final h2 {
+    font-family: 'Pacifico', cursive;
+    color: #d66f91;
+    font-size: 35px;
+}
+
+footer {
+    padding: 20px;
+    font-size: 12px;
+    text-align: center;
+    color: #b77b91;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+@media(max-width: 420px) {
+    .gallery {
+        gap: 12px;
+    }
+
+    .photo {
+        padding: 8px 8px 15px;
+    }
+
+    .photo p {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING PAGE -->
+
+<section class="hero">
+
+    <div class="hero-heart">🎀</div>
+
+    <p class="small-text">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+    <h1>Happy Birthday,<br>Sayanggg!</h1>
+
+    <p>
+        Today is your day! ♡
+        A little scrapbook filled with love,
+        memories and wishes just for you.
+    </p>
+
+    <button onclick="startBirthday()">
+        Open Your Birthday Surprise 💌
+    </button>
+
+</section>
+
+
+<!-- PHOTO GALLERY -->
+
+<section id="gallery">
+
+    <h2 class="section-title">Little Memories ♡</h2>
+
+    <p class="description">
+        Four little pictures, countless beautiful moments.
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <div class="tape"></div>
+            <img src="images/ain1.jpg" alt="Ain picture 1">
+            <p>Our first date 🌷</p>
+        </div>
+
+        <div class="photo">
+            <div class="tape"></div>
+            <img src="images/ain2.jpg" alt="Ain picture 2">
+            <p>Second date ke ni?? 🎀</p>
+        </div>
+
+        <div class="photo">
+            <div class="tape"></div>
+            <img src="images/ain3.jpg" alt="Ain picture 3">
+            <p>lawanya awak ni ✨</p>
+        </div>
+
+        <div class="photo">
+            <div class="tape"></div>
+            <img src="images/ain4.jpg" alt="Ain picture 4">
+            <p>Teruskan bahagia dengan Saya 💗</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIRTHDAY MUSIC -->
+
+<section>
+
+    <h2 class="section-title">A Song For You 🎂</h2>
+
+    <p class="description">
+        Every birthday deserves a little music!
+    </p>
+
+    <div class="music-box">
+
+        <div class="music-icon">🎶</div>
+
+        <h3>Happy Birthday, Ain!</h3>
+
+        <p>A special song just for you ♡</p>
+
+        <button onclick="toggleMusic()" id="musicButton">
+            ▶ Play Music
+        </button>
+
+        <p id="musicStatus">Made with love 💗</p>
+
+        <audio id="birthdaySong" loop>
+            <source src="music/birthday.mp3" type="audio/mpeg">
+        </audio>
+
+    </div>
+
+</section>
+
+
+<!-- BIRTHDAY LETTER -->
+
+<section>
+
+    <h2 class="section-title">A Little Letter 💌</h2>
+
+    <div class="letter">
+
+        <h3>Dear sayangku intan payungku, ♡</h3>
+
+        <p>
+            Happy Birthday, Nur Ain Damia! 💗
+            <br><br>
+
+            First of all, terima kasih sayang kerana 
+            selalu ada dengan saya at my lowest point.
+            saya bersyukur ada awak dalam hidup Saya.
+            Saya harap sangat awak yang menemani saya 
+            hingga ke akhir hayat saya.
+            <br><br>
+
+            Saya doakan agar awak selalu 4flat setiap
+            semester,awak dapat jadi paediatic,dimurahkan 
+            rezeki dan sentiasa bahagia dengan saya atau 
+            tanpa saya.
+            <br><br>
+
+            I hope this new chapter brings you
+            countless opportunities, wonderful
+            experiences and dreams that slowly
+            become reality.
+            <br><br>
+
+            Never forget how special you are.
+            You deserve all the good things
+            life has to offer.
+            <br><br>
+
+            Keep smiling, keep shining and
+            always be yourself.
+            <br><br>
+
+            Once again, Happy Birthday, sayangg!
+            Have the most wonderful day! 🎂
+            <br><br>
+
+            <b>With lots of love, ♡</b>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL SURPRISE -->
+
+<section class="final">
+
+    <div style="font-size:55px">🎂💗🌷</div>
+
+    <h2>Make A Wish, Ain!</h2>
+
+    <p style="margin:20px 0; line-height:1.8">
+        May your days be filled with love,
+        laughter and endless blessings.
+        <br>
+        You deserve the best! ♡
+    </p>
+
+    <button onclick="celebrate()">
+        One More Surprise! 🎉
+    </button>
+
+</section>
+
+
+<footer>
+    Made with ♡ especially for Ain
+    <br>
+    A little birthday website to make you smile.
+</footer>
+
+
+<script>
+
+const song = document.getElementById("birthdaySong");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+
+function startBirthday() {
+
+    document.getElementById("gallery").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    if (song.paused) {
+        song.play().then(() => {
+            musicButton.innerHTML = "⏸ Pause Music";
+            musicStatus.innerHTML = "Now playing for Ain ♡";
+        }).catch(() => {
+            musicStatus.innerHTML =
+                "Press Play Music to start your song 💗";
+        });
+    }
+
+    celebrate();
+}
+
+function toggleMusic() {
+
+    if (song.paused) {
+
+        song.play().then(() => {
+            musicButton.innerHTML = "⏸ Pause Music";
+            musicStatus.innerHTML = "Now playing for Ain ♡";
+        }).catch(() => {
+            musicStatus.innerHTML = "Unable to play. Check your MP3 file.";
+        });
+
+    } else {
+
+        song.pause();
+        musicButton.innerHTML = "▶ Play Music";
+        musicStatus.innerHTML = "Music paused ♡";
+
+    }
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗", "💕", "♡", "🌸", "✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 600);
+
+function celebrate() {
+
+    for (let i = 0; i < 40; i++) {
+
+        setTimeout(() => {
+
+            const item = document.createElement("div");
+
+            item.innerHTML = ["🎉", "💗", "🎀", "✨", "🌷"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            item.style.position = "fixed";
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.top = "-30px";
+            item.style.fontSize = "25px";
+            item.style.zIndex = "100";
+
+            document.body.appendChild(item);
+
+            item.animate([
+                { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+                {
+                    transform: `translateY(${window.innerHeight + 100}px) rotate(360deg)`,
+                    opacity: 0
+                }
+            ], {
+                duration: 3000,
+                easing: "ease-out"
+            });
+
+            setTimeout(() => item.remove(), 3100);
+
+        }, i * 60);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
